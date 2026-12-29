@@ -1,5 +1,15 @@
 version: 2
 updates:
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "daily"
+      time: "04:08"
+    open-pull-requests-limit: 20
+    ignore:
+      # Each bootN module pins a Spring Boot generation on purpose
+      - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
+        update-types: [ "version-update:semver-major" ]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
